@@ -1,0 +1,269 @@
+<template>
+  <div class="sidebar-right" :class="{ 'is-collapsed': isCollapsed }">
+    <div class="sidebar-icon-bar">
+      <button class="icon-btn toggle-btn" @click="isCollapsed = !isCollapsed">
+        {{ isCollapsed ? '◀' : '▶' }}
+      </button>
+    </div>
+
+    <div class="sidebar-detail-area" v-show="!isCollapsed">
+      <div class="sidebar-header">
+        <span>节点属性</span>
+      </div>
+      
+      <div class="sidebar-content">
+        <template v-if="store.selectedNode">
+          <!-- 表格 -->
+          <div v-if="store.selectedNode.type === 'tableNode'" class="prop-table">
+            <div class="prop-item">
+              <label>节点类型</label><span>表格节点</span>
+            </div>
+            <div class="prop-item">
+              <label>行数</label>
+              <input type="number" min="1" :value="store.selectedNode.data.rows"
+                @change="e => store.resizeTable(store.selectedNode.id, { rows: +e.target.value, cols: store.selectedNode.data.cols })" />
+            </div>
+            <div class="prop-item">
+              <label>列数</label>
+              <input type="number" min="1" :value="store.selectedNode.data.cols"
+                @change="e => store.resizeTable(store.selectedNode.id, { rows: store.selectedNode.data.rows, cols: +e.target.value })" />
+            </div>
+            <div class="prop-item">
+              <button @click="store.resizeTable(store.selectedNode.id, { rows: store.selectedNode.data.rows + 1, cols: store.selectedNode.data.cols })">+ 行</button>
+              <button @click="store.resizeTable(store.selectedNode.id, { rows: store.selectedNode.data.rows, cols: store.selectedNode.data.cols + 1 })">+ 列</button>
+            </div>
+          </div>
+          <div v-else-if="store.selectedNode.type === 'linkNode'" class="prop-form">
+            <div class="prop-item">
+              <label>节点类型</label><span>超链接节点</span>
+            </div>
+            <div class="prop-item">
+              <label>显示文字</label>
+              <input
+                :value="store.selectedNode.data.label"
+                @input="store.patchNodeData(store.selectedNode.id, { label: $event.target.value })"
+              />
+            </div>
+            <div class="prop-item">
+              <label>目标小节</label>
+              <select
+                :value="store.selectedNode.data.target?.sectionId || ''"
+                @change="onPickTarget"
+              >
+                <option value="">未绑定</option>
+                <option
+                  v-for="sec in sectionOptions"
+                  :key="sec.id"
+                  :value="sec.id"
+                >{{ sec.title }}</option>
+              </select>
+            </div>
+            <div class="prop-item">
+              <label>目标节点（可选）</label>
+              <div class="target-node-row">
+                <span>{{ targetNodeTitle || '未指定' }}</span>
+                <button @click="store.startPickTargetNode(store.selectedNode.id)">选择节点</button>
+                <button v-if="targetNodeTitle" @click="clearTargetNode">清除</button>
+              </div>
+              <p v-if="store.pickingTargetFor" class="pick-hint">请点击画布中的目标节点…</p>
+            </div>
+          </div>
+          <!-- 文本 / 任务 -->
+          <div v-else class="prop-form">
+            <div class="prop-item">
+              <label>节点类型</label>
+              <span>{{ store.selectedNode.type === 'taskNode' ? '任务节点' : '文本节点' }}</span>
+            </div>
+            <div class="prop-item">
+              <label>文本内容</label>
+              <textarea :value="store.selectedNode.data.content"
+                @input="store.updateSelectedNodeData('content', $event.target.value)"></textarea>
+            </div>
+            <div class="prop-item" v-if="store.selectedNode.type === 'taskNode'">
+              <label>任务状态</label>
+              <button @click="store.toggleDone(store.selectedNode.id)">
+                {{ store.selectedNode.data.done ? '已完成' : '未完成' }}
+              </button>
+            </div>
+          </div>
+        </template>
+
+        <div v-else class="empty-state"><p>请在画布中选中一个节点</p></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref,computed } from 'vue'
+import { useNoteStore } from '../../stores/noteStore.js'
+
+const store = useNoteStore()
+const isCollapsed = ref(false)
+
+const sectionOptions = computed(() =>
+  Object.values(store.items).filter(i => i.type === 'section')
+)
+
+function onPickTarget(e) {
+  const sectionId = e.target.value
+  if (!sectionId) {
+    store.patchNodeData(store.selectedNode.id, { target: null })
+    return
+  }
+  const sec = store.items[sectionId]
+  store.patchNodeData(store.selectedNode.id, {
+    target: {
+      type: 'section',
+      sectionId,
+      canvasId: sec?.canvasId ?? null,
+      sectionTitle: sec?.title ?? '',
+      nodeId: null
+    }
+  })
+}
+
+const targetNodeTitle = computed(() => {
+  const nid = store.selectedNode?.data?.target?.nodeId
+  if (!nid) return ''
+  const n = store.nodes.find(x => x.id === nid)
+  return n?.data?.content || n?.data?.label || nid
+})
+
+function clearTargetNode() {
+  const t = store.selectedNode.data.target
+  store.patchNodeData(store.selectedNode.id, {
+    target: t ? { ...t, nodeId: null } : null
+  })
+}
+</script>
+
+<style scoped>
+/* 最外层包裹 */
+.sidebar-right {
+  display: flex;
+  /* 注意这里：flex-direction 设为 row-reverse，这样 DOM 里排在前面的会显示在右边 */
+  flex-direction: row-reverse; 
+  height: 100%;
+  width: 280px;
+  transition: width 0.3s ease;
+  background-color: #2b2b2b;
+  color: #ccc;
+  flex-shrink: 0;
+  border-left: 1px solid #444; /* 边框在左侧 */
+  overflow: hidden; /* 核心：防止收起时内部元素撑破容器 */
+  box-sizing: border-box; /* 核心：保证 280px 包含边框 */
+}
+
+/* 收起状态 */
+.sidebar-right.is-collapsed {
+  width: 48px;
+}
+
+/* 极窄图标栏 */
+.sidebar-icon-bar {
+  width: 48px;
+  background-color: #1e1e1e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  gap: 10px;
+  border-left: 1px solid #333; /* 图标栏在右侧，边框在左边 */
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  background: #333;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 详细面板 */
+.sidebar-detail-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 232px; /* 核心：强制宽度，防止收起动画时文字挤压变形 */
+  overflow: hidden;
+}
+
+.sidebar-header {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-weight: bold;
+  font-size: 14px;
+  border-bottom: 1px solid #444;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+}
+.toggle-btn:hover { color: #fff; }
+
+.sidebar-content {
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+.empty-state {
+  color: #666;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 13px;
+}
+.prop-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.prop-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prop-item label {
+  font-size: 12px;
+  color: #888;
+}
+.prop-item textarea {
+  background: #1e1e1e;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 8px;
+  border-radius: 4px;
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 13px;
+}
+.prop-item textarea:focus {
+  outline: none;
+  border-color: #007acc;
+}
+.prop-item button {
+  background: #333;
+  border: 1px solid #555;
+  color: #fff;
+  padding: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.prop-item button:hover {
+  background: #444;
+}
+</style>

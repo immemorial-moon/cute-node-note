@@ -1,0 +1,1281 @@
+{
+  "items": {
+    "note_1": {
+      "id": "note_1",
+      "type": "note",
+      "title": "给",
+      "parentId": null
+    },
+    "group_1": {
+      "id": "group_1",
+      "type": "group",
+      "title": "给给",
+      "parentId": "note_1"
+    },
+    "section_1": {
+      "id": "section_1",
+      "type": "section",
+      "title": "给给给",
+      "parentId": "group_1",
+      "canvasId": "canvas_1"
+    },
+    "section_2": {
+      "id": "section_2",
+      "type": "section",
+      "title": "第二小节",
+      "parentId": "group_1",
+      "canvasId": "canvas_2"
+    },
+    "note_38aeebfd-e979-477d-9fef-0061a6ce5a75": {
+      "id": "note_38aeebfd-e979-477d-9fef-0061a6ce5a75",
+      "type": "note",
+      "title": "新笔记",
+      "parentId": null
+    }
+  },
+  "canvases": {
+    "canvas_1": {
+      "nodes": [
+        {
+          "id": "node_1",
+          "type": "textNode",
+          "dimensions": {
+            "width": 211,
+            "height": 338
+          },
+          "computedPosition": {
+            "x": 85.41270562537039,
+            "y": -34.62450458982785,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_1",
+                "position": "right",
+                "x": 204,
+                "y": 162,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_1",
+                "position": "left",
+                "x": -7,
+                "y": 162,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 85.41270562537039,
+            "y": -34.62450458982785
+          },
+          "data": {
+            "content": "我是 1.1 小节的初始文本"
+          },
+          "events": {},
+          "width": 211,
+          "height": 338,
+          "style": {
+            "width": "211px",
+            "height": "338px"
+          }
+        },
+        {
+          "id": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+          "type": "textNode",
+          "dimensions": {
+            "width": 327,
+            "height": 150
+          },
+          "computedPosition": {
+            "x": 437.8320066287562,
+            "y": -33.81776969958494,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+                "position": "right",
+                "x": 320,
+                "y": 68,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+                "position": "left",
+                "x": -7,
+                "y": 68,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 437.8320066287562,
+            "y": -33.81776969958494
+          },
+          "data": {
+            "content": "请输入文本"
+          },
+          "events": {},
+          "width": 327,
+          "height": 150,
+          "style": {
+            "width": "327px",
+            "height": "150px"
+          }
+        },
+        {
+          "id": "node_41a2fd0a-dcec-41ee-9872-bc666f1a388c",
+          "type": "taskNode",
+          "dimensions": {
+            "width": 200,
+            "height": 233
+          },
+          "computedPosition": {
+            "x": 88.10413160023717,
+            "y": 315.54640588965015,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_41a2fd0a-dcec-41ee-9872-bc666f1a388c",
+                "position": "right",
+                "x": 193,
+                "y": 109.49996948242188,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_41a2fd0a-dcec-41ee-9872-bc666f1a388c",
+                "position": "left",
+                "x": -7,
+                "y": 109.49996948242188,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 88.10413160023717,
+            "y": 315.54640588965015
+          },
+          "data": {
+            "content": "请输入文本",
+            "done": false
+          },
+          "events": {},
+          "width": 200,
+          "height": 233,
+          "style": {
+            "width": "200px",
+            "height": "233px"
+          }
+        },
+        {
+          "id": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+          "type": "textNode",
+          "dimensions": {
+            "width": 323,
+            "height": 434
+          },
+          "computedPosition": {
+            "x": 442.44742967769514,
+            "y": 133.11714310599106,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+                "position": "right",
+                "x": 316,
+                "y": 210,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+                "position": "left",
+                "x": -7,
+                "y": 210,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 442.44742967769514,
+            "y": 133.11714310599106
+          },
+          "data": {
+            "content": "请输入文本"
+          },
+          "events": {},
+          "width": 323,
+          "height": 434,
+          "style": {
+            "width": "323px",
+            "height": "434px"
+          }
+        },
+        {
+          "id": "node_dd413c57-1795-4d42-9182-d4bcdb5df2e2",
+          "type": "textNode",
+          "dimensions": {
+            "width": 296,
+            "height": 450
+          },
+          "computedPosition": {
+            "x": 844.3884016323439,
+            "y": -32.930756191582184,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_dd413c57-1795-4d42-9182-d4bcdb5df2e2",
+                "position": "right",
+                "x": 289,
+                "y": 218,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_dd413c57-1795-4d42-9182-d4bcdb5df2e2",
+                "position": "left",
+                "x": -7,
+                "y": 218,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 844.3884016323439,
+            "y": -32.930756191582184
+          },
+          "data": {
+            "content": "请输入文本"
+          },
+          "events": {},
+          "width": 296,
+          "height": 450,
+          "style": {
+            "width": "296px",
+            "height": "450px"
+          }
+        },
+        {
+          "id": "node_069b1aa0-0cbf-421e-80a0-c3a295fd9238",
+          "type": "taskNode",
+          "dimensions": {
+            "width": 298,
+            "height": 150
+          },
+          "computedPosition": {
+            "x": 842.3177513276588,
+            "y": 417.4362040587874,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_069b1aa0-0cbf-421e-80a0-c3a295fd9238",
+                "position": "right",
+                "x": 291,
+                "y": 68,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_069b1aa0-0cbf-421e-80a0-c3a295fd9238",
+                "position": "left",
+                "x": -7,
+                "y": 68,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 842.3177513276588,
+            "y": 417.4362040587874
+          },
+          "data": {
+            "content": "请输入文本",
+            "done": false
+          },
+          "events": {},
+          "width": 298,
+          "height": 150,
+          "style": {
+            "width": "298px",
+            "height": "150px"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge_4d6cf077-a4f8-4eea-b6b5-701fd04dd330",
+          "type": "default",
+          "source": "node_1",
+          "target": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+          "data": {},
+          "events": {},
+          "label": "",
+          "sourceNode": {
+            "id": "node_1",
+            "type": "textNode",
+            "dimensions": {
+              "width": 211,
+              "height": 338
+            },
+            "computedPosition": {
+              "x": 85.41270562537039,
+              "y": -34.62450458982785,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_1",
+                  "position": "right",
+                  "x": 204,
+                  "y": 162,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_1",
+                  "position": "left",
+                  "x": -7,
+                  "y": 162,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 85.41270562537039,
+              "y": -34.62450458982785
+            },
+            "data": {
+              "content": "我是 1.1 小节的初始文本"
+            },
+            "events": {},
+            "width": 211,
+            "height": 338,
+            "style": {
+              "width": "211px",
+              "height": "338px"
+            }
+          },
+          "targetNode": {
+            "id": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+            "type": "textNode",
+            "dimensions": {
+              "width": 323,
+              "height": 434
+            },
+            "computedPosition": {
+              "x": 442.44742967769514,
+              "y": 133.11714310599106,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+                  "position": "right",
+                  "x": 316,
+                  "y": 210,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+                  "position": "left",
+                  "x": -7,
+                  "y": 210,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 442.44742967769514,
+              "y": 133.11714310599106
+            },
+            "data": {
+              "content": "请输入文本"
+            },
+            "events": {},
+            "width": 323,
+            "height": 434,
+            "style": {
+              "width": "323px",
+              "height": "434px"
+            }
+          },
+          "sourceX": 303.4127056253704,
+          "sourceY": 134.37549541017216,
+          "targetX": 435.44742967769514,
+          "targetY": 350.1171431059911
+        },
+        {
+          "id": "edge_63a74043-b5c5-454e-a89a-2562da011b57",
+          "type": "default",
+          "source": "node_1",
+          "target": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+          "data": {},
+          "events": {},
+          "label": "",
+          "sourceNode": {
+            "id": "node_1",
+            "type": "textNode",
+            "dimensions": {
+              "width": 211,
+              "height": 338
+            },
+            "computedPosition": {
+              "x": 85.41270562537039,
+              "y": -34.62450458982785,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_1",
+                  "position": "right",
+                  "x": 204,
+                  "y": 162,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_1",
+                  "position": "left",
+                  "x": -7,
+                  "y": 162,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 85.41270562537039,
+              "y": -34.62450458982785
+            },
+            "data": {
+              "content": "我是 1.1 小节的初始文本"
+            },
+            "events": {},
+            "width": 211,
+            "height": 338,
+            "style": {
+              "width": "211px",
+              "height": "338px"
+            }
+          },
+          "targetNode": {
+            "id": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+            "type": "textNode",
+            "dimensions": {
+              "width": 327,
+              "height": 150
+            },
+            "computedPosition": {
+              "x": 437.8320066287562,
+              "y": -33.81776969958494,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+                  "position": "right",
+                  "x": 320,
+                  "y": 68,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+                  "position": "left",
+                  "x": -7,
+                  "y": 68,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 437.8320066287562,
+              "y": -33.81776969958494
+            },
+            "data": {
+              "content": "请输入文本"
+            },
+            "events": {},
+            "width": 327,
+            "height": 150,
+            "style": {
+              "width": "327px",
+              "height": "150px"
+            }
+          },
+          "sourceX": 303.4127056253704,
+          "sourceY": 134.37549541017216,
+          "targetX": 430.8320066287562,
+          "targetY": 41.18223030041506
+        },
+        {
+          "id": "edge_60aee0f1-efb7-48ae-bdaa-241159ec27ae",
+          "type": "default",
+          "source": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+          "target": "node_dd413c57-1795-4d42-9182-d4bcdb5df2e2",
+          "data": {},
+          "events": {},
+          "label": "",
+          "sourceNode": {
+            "id": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+            "type": "textNode",
+            "dimensions": {
+              "width": 327,
+              "height": 150
+            },
+            "computedPosition": {
+              "x": 437.8320066287562,
+              "y": -33.81776969958494,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+                  "position": "right",
+                  "x": 320,
+                  "y": 68,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_1b26a8c8-6e82-439a-b40d-ed36b60cc88a",
+                  "position": "left",
+                  "x": -7,
+                  "y": 68,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 437.8320066287562,
+              "y": -33.81776969958494
+            },
+            "data": {
+              "content": "请输入文本"
+            },
+            "events": {},
+            "width": 327,
+            "height": 150,
+            "style": {
+              "width": "327px",
+              "height": "150px"
+            }
+          },
+          "targetNode": {
+            "id": "node_dd413c57-1795-4d42-9182-d4bcdb5df2e2",
+            "type": "textNode",
+            "dimensions": {
+              "width": 296,
+              "height": 450
+            },
+            "computedPosition": {
+              "x": 844.3884016323439,
+              "y": -32.930756191582184,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_dd413c57-1795-4d42-9182-d4bcdb5df2e2",
+                  "position": "right",
+                  "x": 289,
+                  "y": 218,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_dd413c57-1795-4d42-9182-d4bcdb5df2e2",
+                  "position": "left",
+                  "x": -7,
+                  "y": 218,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 844.3884016323439,
+              "y": -32.930756191582184
+            },
+            "data": {
+              "content": "请输入文本"
+            },
+            "events": {},
+            "width": 296,
+            "height": 450,
+            "style": {
+              "width": "296px",
+              "height": "450px"
+            }
+          },
+          "sourceX": 771.8320066287562,
+          "sourceY": 41.18223030041506,
+          "targetX": 837.3884016323439,
+          "targetY": 192.0692438084178
+        },
+        {
+          "id": "edge_5f611b45-0154-4a99-97b9-d4fb113df4fb",
+          "type": "default",
+          "source": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+          "target": "node_069b1aa0-0cbf-421e-80a0-c3a295fd9238",
+          "data": {},
+          "events": {},
+          "label": "",
+          "sourceNode": {
+            "id": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+            "type": "textNode",
+            "dimensions": {
+              "width": 323,
+              "height": 434
+            },
+            "computedPosition": {
+              "x": 442.44742967769514,
+              "y": 133.11714310599106,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+                  "position": "right",
+                  "x": 316,
+                  "y": 210,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+                  "position": "left",
+                  "x": -7,
+                  "y": 210,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 442.44742967769514,
+              "y": 133.11714310599106
+            },
+            "data": {
+              "content": "请输入文本"
+            },
+            "events": {},
+            "width": 323,
+            "height": 434,
+            "style": {
+              "width": "323px",
+              "height": "434px"
+            }
+          },
+          "targetNode": {
+            "id": "node_069b1aa0-0cbf-421e-80a0-c3a295fd9238",
+            "type": "taskNode",
+            "dimensions": {
+              "width": 298,
+              "height": 150
+            },
+            "computedPosition": {
+              "x": 842.3177513276588,
+              "y": 417.4362040587874,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_069b1aa0-0cbf-421e-80a0-c3a295fd9238",
+                  "position": "right",
+                  "x": 291,
+                  "y": 68,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_069b1aa0-0cbf-421e-80a0-c3a295fd9238",
+                  "position": "left",
+                  "x": -7,
+                  "y": 68,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 842.3177513276588,
+              "y": 417.4362040587874
+            },
+            "data": {
+              "content": "请输入文本",
+              "done": false
+            },
+            "events": {},
+            "width": 298,
+            "height": 150,
+            "style": {
+              "width": "298px",
+              "height": "150px"
+            }
+          },
+          "sourceX": 772.4474296776951,
+          "sourceY": 350.1171431059911,
+          "targetX": 835.3177513276588,
+          "targetY": 492.4362040587874
+        },
+        {
+          "id": "edge_f78dec49-dd82-4f60-825e-352ec965f5d4",
+          "type": "default",
+          "source": "node_41a2fd0a-dcec-41ee-9872-bc666f1a388c",
+          "target": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+          "data": {},
+          "events": {},
+          "label": "",
+          "sourceNode": {
+            "id": "node_41a2fd0a-dcec-41ee-9872-bc666f1a388c",
+            "type": "taskNode",
+            "dimensions": {
+              "width": 200,
+              "height": 233
+            },
+            "computedPosition": {
+              "x": 88.10413160023717,
+              "y": 315.54640588965015,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_41a2fd0a-dcec-41ee-9872-bc666f1a388c",
+                  "position": "right",
+                  "x": 193,
+                  "y": 109.49996948242188,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_41a2fd0a-dcec-41ee-9872-bc666f1a388c",
+                  "position": "left",
+                  "x": -7,
+                  "y": 109.49996948242188,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 88.10413160023717,
+              "y": 315.54640588965015
+            },
+            "data": {
+              "content": "请输入文本",
+              "done": false
+            },
+            "events": {},
+            "width": 200,
+            "height": 233,
+            "style": {
+              "width": "200px",
+              "height": "233px"
+            }
+          },
+          "targetNode": {
+            "id": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+            "type": "textNode",
+            "dimensions": {
+              "width": 323,
+              "height": 434
+            },
+            "computedPosition": {
+              "x": 442.44742967769514,
+              "y": 133.11714310599106,
+              "z": 0
+            },
+            "handleBounds": {
+              "source": [
+                {
+                  "id": null,
+                  "type": "source",
+                  "nodeId": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+                  "position": "right",
+                  "x": 316,
+                  "y": 210,
+                  "width": 14,
+                  "height": 14
+                }
+              ],
+              "target": [
+                {
+                  "id": null,
+                  "type": "target",
+                  "nodeId": "node_8f55f8de-3884-4075-b5c6-f25735fb519f",
+                  "position": "left",
+                  "x": -7,
+                  "y": 210,
+                  "width": 14,
+                  "height": 14
+                }
+              ]
+            },
+            "selected": false,
+            "dragging": false,
+            "resizing": false,
+            "initialized": false,
+            "isParent": false,
+            "position": {
+              "x": 442.44742967769514,
+              "y": 133.11714310599106
+            },
+            "data": {
+              "content": "请输入文本"
+            },
+            "events": {},
+            "width": 323,
+            "height": 434,
+            "style": {
+              "width": "323px",
+              "height": "434px"
+            }
+          },
+          "sourceX": 295.10413160023717,
+          "sourceY": 432.046375372072,
+          "targetX": 435.44742967769514,
+          "targetY": 350.1171431059911
+        }
+      ]
+    },
+    "canvas_2": {
+      "nodes": [
+        {
+          "id": "node_2",
+          "type": "taskNode",
+          "dimensions": {
+            "width": 200,
+            "height": 150
+          },
+          "computedPosition": {
+            "x": 52.96661056037951,
+            "y": 351.62818285960867,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_2",
+                "position": "right",
+                "x": 192.99987634447896,
+                "y": 67.99997786513225,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_2",
+                "position": "left",
+                "x": -7.000017311234494,
+                "y": 67.99997786513225,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 52.96661056037951,
+            "y": 351.62818285960867
+          },
+          "data": {
+            "content": "我是 1.2 小节的任务",
+            "done": false
+          },
+          "events": {},
+          "width": 200,
+          "height": 150,
+          "style": {
+            "width": "200px",
+            "height": "150px"
+          }
+        },
+        {
+          "id": "node_e4051c68-0e52-4cea-9e2e-31efd9742861",
+          "type": "taskNode",
+          "dimensions": {
+            "width": 200,
+            "height": 150
+          },
+          "computedPosition": {
+            "x": 335.278720349496,
+            "y": -50.68392692950784,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_e4051c68-0e52-4cea-9e2e-31efd9742861",
+                "position": "right",
+                "x": 192.99987634447896,
+                "y": 67.99997786513225,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_e4051c68-0e52-4cea-9e2e-31efd9742861",
+                "position": "left",
+                "x": -6.999947200286083,
+                "y": 67.99997786513225,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 335.278720349496,
+            "y": -50.68392692950784
+          },
+          "data": {
+            "content": "请输入文本",
+            "done": false
+          },
+          "events": {},
+          "width": 200,
+          "height": 150,
+          "style": {
+            "width": "200px",
+            "height": "150px"
+          }
+        },
+        {
+          "id": "node_97f0dafe-2780-480c-8f29-8c6fe9fe4383",
+          "type": "textNode",
+          "dimensions": {
+            "width": 200,
+            "height": 150
+          },
+          "computedPosition": {
+            "x": 687.7246729086895,
+            "y": 451.0928117793003,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_97f0dafe-2780-480c-8f29-8c6fe9fe4383",
+                "position": "right",
+                "x": 192.99994645542736,
+                "y": 67.99997786513225,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_97f0dafe-2780-480c-8f29-8c6fe9fe4383",
+                "position": "left",
+                "x": -7.000017311234494,
+                "y": 67.99997786513225,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 687.7246729086895,
+            "y": 451.0928117793003
+          },
+          "data": {
+            "content": "请输入文本"
+          },
+          "events": {},
+          "width": 200,
+          "height": 150,
+          "style": {
+            "width": "200px",
+            "height": "150px"
+          }
+        },
+        {
+          "id": "node_6727bc5e-4919-450b-9b89-626fb5870165",
+          "type": "taskNode",
+          "dimensions": {
+            "width": 200,
+            "height": 150
+          },
+          "computedPosition": {
+            "x": 514,
+            "y": 159,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node_6727bc5e-4919-450b-9b89-626fb5870165",
+                "position": "right",
+                "x": 192.99994645542736,
+                "y": 67.99997786513225,
+                "width": 14,
+                "height": 14
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node_6727bc5e-4919-450b-9b89-626fb5870165",
+                "position": "left",
+                "x": -6.999947200286083,
+                "y": 67.99997786513225,
+                "width": 14,
+                "height": 14
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 514,
+            "y": 159
+          },
+          "data": {
+            "content": "请输入文本",
+            "done": false
+          },
+          "events": {},
+          "width": 200,
+          "height": 150,
+          "style": {
+            "width": "200px",
+            "height": "150px"
+          }
+        }
+      ],
+      "edges": []
+    }
+  }
+}
