@@ -1,7 +1,10 @@
 <template>
   <div class="custom-node">
     <NodeResizer :is-visible="selected" color="#ff4d4f" :min-width="120" :min-height="60" />
-    <div class="node-inner">
+    <div class="node-inner"
+    :class="{ 'node-enter-active': entering }"
+    @animationend="onAnimationEnd"
+    >
       <div class="node-header node-drag-handle">
         <span>超链接</span>
       </div>
@@ -33,12 +36,16 @@ import { computed } from 'vue'
 import { Handle, Position } from '@vue-flow/core'
 import { NodeResizer } from '@vue-flow/node-resizer'
 import '@vue-flow/node-resizer/dist/style.css'
+import { useNodeEnter } from '../../composables/useNodeEnter.js'
 
 const props = defineProps({
+  id: { type: String, required: true },
   data: { type: Object, required: true },
-  selected: { type: Boolean, default: false }
+  selected: { type: Boolean, default: false },
 })
 const emit = defineEmits(['jump', 'delete-node', 'open-settings'])
+
+const { entering, onAnimationEnd } = useNodeEnter(props.id)
 
 const hasTarget = computed(() => !!props.data.target?.sectionId)
 const targetLabel = computed(() => {
@@ -48,7 +55,8 @@ const targetLabel = computed(() => {
 
 function onJump() {
   if (!hasTarget.value) return
-  emit('jump', props.data.target)
+  console.log('[LinkNode] jump', props.id, props.data.target)
+  emit('jump', { target: props.data.target, fromNodeId: props.id })
 }
 
 // TODO v2:

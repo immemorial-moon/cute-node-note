@@ -11,7 +11,10 @@
         />
         <div v-if="selected" class="resize-hint">缩放模式</div>
 
-    <div class="node-inner">    
+    <div class="node-inner"
+    :class="{ 'node-enter-active': entering }"
+    @animationend="onAnimationEnd"
+    >    
         <div class="node-header node-drag-handle">
         <span class="node-title">文本节点</span>
         <div class="node-color-tag"></div>
@@ -29,8 +32,23 @@
         </div>
 
         <!-- 行3：内容编辑区 -->
-        <div class="node-body">
-        <textarea v-model="draft" @blur="handleBlur" placeholder="输入文本..."></textarea>
+        <div class="node-body" :class="{ editing }">
+          <div
+            v-if="!editing"
+            class="text-display nodrag nowheel"
+            :style="textStyle"
+            @dblclick="startEdit"
+          >{{ data.content || '双击编辑...' }}</div>
+
+          <textarea
+            v-else
+            ref="textareaRef"
+            class="nodrag nowheel"
+            v-model="draft"
+            :style="textStyle"
+            @blur="handleBlur"
+            @keydown.esc="handleBlur"
+          ></textarea>
         </div>
 
         <!-- 行4：连接点 (Blender风格通常是左边输入，右边输出) -->
@@ -41,12 +59,14 @@
 </template>
 
 <script setup>
-import {ref} from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import { Handle, Position } from '@vue-flow/core'
 import { NodeResizer } from '@vue-flow/node-resizer'
 import '@vue-flow/node-resizer/dist/style.css'
+import { useNodeEnter } from '../../composables/useNodeEnter.js'
     //声明props：VueFlow传入data对象
     const props = defineProps({
+      id: { type: String, required: true },
         data: {
             type: Object,
             required: true
@@ -60,8 +80,27 @@ import '@vue-flow/node-resizer/dist/style.css'
     const draft=ref(props.data.content)
 
     const emit = defineEmits(['update-content','delete-node'])
+    const { entering, onAnimationEnd } = useNodeEnter(props.id)
+    const editing = ref(false)
+    const textareaRef = ref(null)
+    const textStyle = computed(() => ({
+      fontSize: (props.data.fontSize ?? 14) + 'px',
+      fontWeight: props.data.fontWeight ?? 400,
+      color: props.data.color ?? '#e0e0e0',
+      textAlign: props.data.align ?? 'left',
+      lineHeight: props.data.lineHeight ?? 1.5
+    }))
 
-    function handleBlur(){ emit('update-content',draft.value)}
+    async function startEdit() {
+      draft.value = props.data.content
+      editing.value = true
+      await nextTick()
+      textareaRef.value?.focus()
+    }
+    function handleBlur() {
+      emit('update-content', draft.value)
+      editing.value = false
+    }
 </script>
 
 <!--节点样式-->
@@ -167,5 +206,17 @@ import '@vue-flow/node-resizer/dist/style.css'
   border-radius: 0px;
   pointer-events: none;
   z-index: 10;
+}
+.text-display {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  outline: none;
+}
+.text-display:empty::before {
+  content: attr(data-placeholder);
+  color: #777;
 }
 </style>

@@ -50,15 +50,18 @@
             </div>
             <div v-if="activeMenu === 'insert'">
                 <button class="default-btn" @click="store.addNodeAtViewportCenter('table')">插入表格节点</button>
+                <button class="default-btn" @click="store.addNodeAtViewportCenter('image')">插入图片节点</button>
             </div>
              <div v-if="activeMenu === 'tool'">
-                这里放工具
+                
             </div>
             <div v-if="activeMenu === 'user'">
-                这里放用户
+                <button class="default-btn" @click="store.addNodeAtViewportCenter('counter')">新建计数器节点</button>
+                <button class="default-btn" @click="store.addNodeAtViewportCenter('reward')">新建奖励计数节点</button>
+                <button class="default-btn" @click="store.addNodeAtViewportCenter('three')">插入 3D 模型节点</button>
             </div>
             <div v-if="activeMenu === 'setting'">
-                这里放设置
+                
             </div>
         </div>
   </div>

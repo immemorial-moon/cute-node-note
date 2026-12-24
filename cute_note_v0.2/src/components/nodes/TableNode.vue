@@ -1,7 +1,10 @@
 <template>
   <div class="custom-node">
     <NodeResizer :is-visible="selected" color="#ff4d4f" :min-width="200" :min-height="150" />
-    <div class="node-inner">
+    <div class="node-inner"
+    :class="{ 'node-enter-active': entering }"
+    @animationend="onAnimationEnd"
+    >
       <div class="node-header node-drag-handle">
         <span>表格节点</span>
         
@@ -42,13 +45,17 @@ import { computed } from 'vue'
 import { Handle, Position } from '@vue-flow/core'
 import { NodeResizer } from '@vue-flow/node-resizer'
 import '@vue-flow/node-resizer/dist/style.css'
+import { useNodeEnter } from '../../composables/useNodeEnter.js'
 
 const props = defineProps({
+  id: { type: String, required: true },
   data: { type: Object, required: true },
   selected: { type: Boolean, default: false }
 })
 
 const emit = defineEmits(['update-cell', 'delete-node', 'open-settings'])
+
+const { entering, onAnimationEnd } = useNodeEnter(props.id)
 
 const rowsSafe = computed(() => props.data.cells ?? [])
 </script>

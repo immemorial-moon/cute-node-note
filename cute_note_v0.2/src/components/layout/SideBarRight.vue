@@ -33,6 +33,7 @@
               <button @click="store.resizeTable(store.selectedNode.id, { rows: store.selectedNode.data.rows, cols: store.selectedNode.data.cols + 1 })">+ 列</button>
             </div>
           </div>
+          <!--链接节点-->
           <div v-else-if="store.selectedNode.type === 'linkNode'" class="prop-form">
             <div class="prop-item">
               <label>节点类型</label><span>超链接节点</span>
@@ -68,6 +69,20 @@
               <p v-if="store.pickingTargetFor" class="pick-hint">请点击画布中的目标节点…</p>
             </div>
           </div>
+          <!--3D节点-->
+          <div v-else-if="store.selectedNode.type === 'threeNode'" class="prop-form">
+            <div class="prop-item"><label>节点类型</label><span>3D 模型节点</span></div>
+            <div class="prop-item">
+              <label>自动旋转</label>
+              <input type="checkbox" :checked="store.selectedNode.data.autoRotate"
+                @change="store.patchNodeData(store.selectedNode.id, { autoRotate: $event.target.checked })" />
+            </div>
+            <div class="prop-item">
+              <label>缩放</label>
+              <input type="range" min="0.2" max="3" step="0.1" :value="store.selectedNode.data.scale"
+                @input="store.patchNodeData(store.selectedNode.id, { scale: +$event.target.value })" />
+            </div>
+          </div>
           <!-- 文本 / 任务 -->
           <div v-else class="prop-form">
             <div class="prop-item">
@@ -79,6 +94,51 @@
               <textarea :value="store.selectedNode.data.content"
                 @input="store.updateSelectedNodeData('content', $event.target.value)"></textarea>
             </div>
+            <template v-if="store.selectedNode.type === 'textNode'">
+              <div class="prop-item">
+                <label>字号</label>
+                <input
+                  type="number" min="10" max="72"
+                  :value="store.selectedNode.data.fontSize ?? 14"
+                  @input="store.updateSelectedNodeData('fontSize', Number($event.target.value) || 14)"
+                />
+              </div>
+              <div class="prop-item">
+                <label>字重</label>
+                <button
+                  :class="{ active: (store.selectedNode.data.fontWeight ?? 400) >= 600 }"
+                  @click="store.updateSelectedNodeData('fontWeight',
+                    (store.selectedNode.data.fontWeight ?? 400) >= 600 ? 400 : 700)"
+                >B</button>
+              </div>
+              <div class="prop-item">
+                <label>对齐</label>
+                <select
+                  :value="store.selectedNode.data.align ?? 'left'"
+                  @change="store.updateSelectedNodeData('align', $event.target.value)"
+                >
+                  <option value="left">左对齐</option>
+                  <option value="center">居中</option>
+                  <option value="right">右对齐</option>
+                </select>
+              </div>
+              <div class="prop-item">
+                <label>行高</label>
+                <input
+                  type="number" min="1" max="3" step="0.1"
+                  :value="store.selectedNode.data.lineHeight ?? 1.5"
+                  @input="store.updateSelectedNodeData('lineHeight', Number($event.target.value) || 1.5)"
+                />
+              </div>
+              <div class="prop-item">
+                <label>文字颜色</label>
+                <input
+                  type="color"
+                  :value="store.selectedNode.data.color ?? '#e0e0e0'"
+                  @input="store.updateSelectedNodeData('color', $event.target.value)"
+                />
+              </div>
+            </template>
             <div class="prop-item" v-if="store.selectedNode.type === 'taskNode'">
               <label>任务状态</label>
               <button @click="store.toggleDone(store.selectedNode.id)">
@@ -265,5 +325,66 @@ function clearTargetNode() {
 }
 .prop-item button:hover {
   background: #444;
+}
+/* ===== 文本样式表单补充 ===== */
+.prop-item input[type="number"],
+.prop-item input[type="text"],
+.prop-item select {
+  background: #1e1e1e;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+  width: 100%;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.prop-item input[type="number"]:focus,
+.prop-item input[type="text"]:focus,
+.prop-item select:focus {
+  outline: none;
+  border-color: #007acc;
+  background: #222;
+}
+
+/* 数字输入框去掉原生上下箭头的刺眼白底，保留可点 */
+.prop-item input[type="number"]::-webkit-outer-spin-button,
+.prop-item input[type="number"]::-webkit-inner-spin-button {
+  background: #2a2a2a;
+  opacity: .8;
+}
+
+/* 取色器：去掉原生边框，压成同高小色块 */
+.prop-item input[type="color"] {
+  width: 100%;
+  height: 32px;
+  padding: 2px;
+  background: #1e1e1e;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.prop-item input[type="color"]:focus {
+  outline: none;
+  border-color: #007acc;
+}
+
+/* 字重按钮：激活态用主题蓝，和 .icon-btn.active 一致 */
+.prop-item button.active {
+  background: #007acc;
+  border-color: #007acc;
+  color: #fff;
+}
+.prop-item button.active:hover {
+  background: #0088e0;
+}
+
+/* 下拉选项在深色下可读 */
+.prop-item select option {
+  background: #1e1e1e;
+  color: #fff;
 }
 </style>

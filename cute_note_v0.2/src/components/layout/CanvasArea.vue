@@ -10,15 +10,17 @@
         :default-viewport="{ zoom: 1 }"
         :min-zoom="0.2"
         :max-zoom="4"
+        :zoom-on-double-click="false"
         @connect="onConnect"
         @nodes-change="onNodesChange"
         @node-click="onNodeClick"
+        @edge-click="onEdgeClick"
       >
         <Background pattern-color="#4E4E4E" :gap="20" />
 
         <template #node-textNode="nodeprops">
           <TextNode 
-            
+            :id="nodeprops.id"
             :data="nodeprops.data"
             :selected="nodeprops.selected"
             @update-content="(newContent) => updateNodeContent(nodeprops.id,newContent)"
@@ -29,7 +31,7 @@
         </template>
         <template #node-taskNode="nodeprops">
           <TaskNode 
-            
+            :id="nodeprops.id"
             :data="nodeprops.data"
             :selected="nodeprops.selected"
             @update-content="(newContent) => updateNodeContent(nodeprops.id,newContent)" 
@@ -39,6 +41,7 @@
         </template>
         <template #node-tableNode="nodeprops">
           <TableNode
+            :id="nodeprops.id"
             :data="nodeprops.data"
             :selected="nodeprops.selected"
             @update-content="(v) => updateNodeContent(nodeprops.id, v)"
@@ -49,9 +52,46 @@
         </template>
         <template #node-linkNode="nodeprops">
           <LinkNode
+            :id="nodeprops.id"
             :data="nodeprops.data"
             :selected="nodeprops.selected"
-            @jump="(t) => store.jumpTo(t)"
+            @jump="({ target, fromNodeId }) => store.jumpTo(target, fromNodeId)"
+            @delete-node="() => store.deleteNode(nodeprops.id)"
+          />
+        </template>
+        <template #node-threeNode="nodeprops">
+          <ThreeNode
+            :id="nodeprops.id"
+            :data="nodeprops.data"
+            :selected="nodeprops.selected"
+            @update-data="(patch) => store.patchNodeData(nodeprops.id, patch)"
+            @delete-node="() => store.deleteNode(nodeprops.id)"
+          />
+        </template>
+        <template #node-imageNode="nodeprops">
+          <ImageNode
+            :id="nodeprops.id"
+            :data="nodeprops.data"
+            :selected="nodeprops.selected"
+            @patch-data="(patch) => store.patchNodeData(nodeprops.id, patch)"
+            @delete-node="() => store.deleteNode(nodeprops.id)"
+          />
+        </template>
+        <template #node-rewardNode="nodeprops">
+          <RewardNode
+            :id="nodeprops.id"
+            :data="nodeprops.data"
+            :selected="nodeprops.selected"
+            @patch-data="(patch) => store.patchNodeData(nodeprops.id, patch)"
+            @delete-node="() => store.deleteNode(nodeprops.id)"
+            @spawn-reward="({ rewardKind }) => spawnRewardNear(nodeprops.id, rewardKind)"
+          />
+        </template>
+        <template #node-counterNode="nodeprops">
+          <CounterNode
+            :id="nodeprops.id"
+            :data="nodeprops.data"
+            :selected="nodeprops.selected"
             @delete-node="() => store.deleteNode(nodeprops.id)"
           />
         </template>
@@ -87,6 +127,10 @@ import TextNode from '../nodes/TextNode.vue';
 import TaskNode from '../nodes/TaskNode.vue';
 import TableNode from '../nodes/TableNode.vue';
 import LinkNode from '../nodes/LinkNode.vue';
+import ThreeNode from '../nodes/game/ThreeNode.vue'
+import ImageNode from '../nodes/ImageNode.vue'
+import CounterNode from '../nodes/CounterNode.vue'
+import RewardNode from '../nodes/RewardNode.vue'
 /*
 //初始节点(测试)
 const primaryTextNode = 
@@ -279,6 +323,18 @@ function getViewportCenterFlowPos() {
     y: rect.top + rect.height / 2
   }
   return posA
+}
+
+function spawnRewardNear(rewardNodeId, kind) {
+  const src = store.findNodeById(rewardNodeId)
+  const pos = src
+    ? { x: src.position.x + 300, y: src.position.y + 40 }
+    : null
+  store.addNode(kind, pos)   // kind='three' → resolveNodeKind('three')
+}
+
+function onEdgeClick(event) {
+  store.selectEdge(event.edge.id)
 }
 
 onMounted(() => {

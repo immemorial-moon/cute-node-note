@@ -3,6 +3,8 @@ import { ref,watch,computed,nextTick } from 'vue'
 import { NODE_TYPE_TASK, NODE_TYPE_TEXT,NODE_TYPE_TABLE } from '../data/nodeType.js'
 import { loadState, saveState } from '../data/storage.js'
 import { resolveNodeKind } from '../data/nodeRegistry.js'
+import { useUiStateModule } from './modules/uiState.js'
+import { useEdgeOps } from './modules/edgeOps.js'
 
 export const useNoteStore = defineStore('note', () => { 
 
@@ -178,18 +180,19 @@ export const useNoteStore = defineStore('note', () => {
     }
     */
     function onConnect(connection) {
-    // 先检查是否已经有相同的连线，防止重复
-    const exists = edges.value.some(e => 
-        e.source === connection.source && 
-        e.target === connection.target
-    )
-    if (exists) return
+        // 先检查是否已经有相同的连线，防止重复
+        const exists = edges.value.some(e => 
+            e.source === connection.source && 
+            e.target === connection.target
+        )
+        if (exists) return
 
-    edges.value.push({
-        id: `edge_${crypto.randomUUID()}`,
-        source: connection.source,
-        target: connection.target
-    })
+        edges.value.push({
+            id: `edge_${crypto.randomUUID()}`,
+            source: connection.source,
+            target: connection.target,
+            ...defaultEdgeFields()
+            })
     }
     
     function updateNodeSize(id, size) {
@@ -216,6 +219,8 @@ export const useNoteStore = defineStore('note', () => {
     }
     //操作方法
     //更新
+    const justAddedNodeIds = ref(new Set())
+
     function addNode(kind = 'text', position = null) {
         if (!activeCanvasId.value) {
             const firstSection = Object.values(items.value).find(i => i.type === 'section')
@@ -236,7 +241,9 @@ export const useNoteStore = defineStore('note', () => {
             id: `node_${crypto.randomUUID()}`,
             type: spec.type,
             position: { x: finalX, y: finalY },
-            data: spec.defaults()
+            data: spec.defaults(),
+            _justAdded: true,
+            dragHandle: '.node-drag-handle'
         }
         if (spec.size) {
             newNode.width = spec.size.width
@@ -244,8 +251,17 @@ export const useNoteStore = defineStore('note', () => {
         }
 
         currentNodes.push(newNode)
+        justAddedNodeIds.value.add(newNode.id)
         return newNode
     }
+    function consumeJustAdded(id) {
+        if (justAddedNodeIds.value.has(id)) {
+            justAddedNodeIds.value.delete(id)
+            return true
+        }
+        return false
+    }
+
     //删除
     function deleteNode(id){
         nodes.value = nodes.value.filter(n => n.id !== id)
@@ -410,12 +426,6 @@ export const useNoteStore = defineStore('note', () => {
         return nodes.value.find(n => n.id === id)
     }
 
-    function updateTableCell(id, r, c, value) {
-        const node = findNodeById(id)
-        if (!node || node.type !== NODE_TYPE_TABLE) return
-        node.data.cells[r][c] = value
-    }
-
     // 新增：行列变更（扩增补空串，缩减裁剪）
     function resizeTable(id, { rows, cols }) {
         const node = nodes.value.find(n => n.id === id)
@@ -440,22 +450,21 @@ export const useNoteStore = defineStore('note', () => {
     const jumpReturn = ref(null) // { sectionId, canvasId, nodeId? }
     const pendingFocusNodeId = ref(null)
 
-    function jumpTo(target) {
-        console.log('[jumpTo] target =', target, 'activeCanvasId =', activeCanvasId.value)
+    function jumpTo(target, fromNodeId = null) {
         if (!target?.sectionId) return
         const sec = items.value[target.sectionId]
         if (!sec || sec.type !== 'section') return
 
-        // 记录来源，供返回
         jumpReturn.value = {
             sectionId: activeSectionId.value,
             canvasId: activeCanvasId.value,
-            nodeId: selectedNodeId.value
+            nodeId: fromNodeId || selectedNodeId.value   // 优先用超链接节点自身 id
         }
-        setActiveSection(target.sectionId)
-        pendingFocusNodeId.value = target.nodeId || null
-        // v2: await nextTick(); fitView({ nodes:[target.nodeId] })
-        console.log('[jumpTo] pendingFocusNodeId =', pendingFocusNodeId.value)
+        if (sec.canvasId !== activeCanvasId.value) {
+            setActiveSection(target.sectionId)
+        }
+        pendingFocusNodeId.value = null
+        nextTick(() => { pendingFocusNodeId.value = target.nodeId || null })
     }
 
     function jumpBack() {
@@ -463,7 +472,8 @@ export const useNoteStore = defineStore('note', () => {
         if (!r) return
         setActiveSection(r.sectionId)
         jumpReturn.value = null
-        // v2: fitView 到 r.nodeId
+        pendingFocusNodeId.value = null
+        nextTick(() => { pendingFocusNodeId.value = r.nodeId || null })
     }
 
     const pickingTargetFor = ref(null) // 超链接节点 id，拾取模式中
@@ -482,6 +492,19 @@ export const useNoteStore = defineStore('note', () => {
         }
         pickingTargetFor.value = null
     }
+
+    const edgeOps = useEdgeOps({
+        edges,                       // computed ref，get/set 都有
+        selectedNodeId              // 你现有的 ref
+    })
+    const {
+        selectedEdgeId, selectedEdge,
+        selectEdge, clearEdgeSelection,
+        patchEdge, deleteEdge,
+        ensureAllEdgeDefaults, defaultEdgeFields
+    } = edgeOps
+
+    ensureAllEdgeDefaults(canvases.value)
 
     //暴露以提供访问
     return { 
@@ -504,5 +527,9 @@ export const useNoteStore = defineStore('note', () => {
         jumpReturn,jumpTo,jumpBack,
         pickingTargetFor,startPickTargetNode,cancelPickTargetNode,pickTargetNode,
         pendingFocusNodeId,
+        consumeJustAdded,
+        selectedEdgeId, selectedEdge,
+        selectEdge, clearEdgeSelection,
+        patchEdge, deleteEdge,
     }
 })

@@ -234,6 +234,8 @@ function toggleCollapse(id, type) {
     background: #007acc;
 }
 
+.icon-btn:hover {color: #007acc;}
+
 /* 目录树区域 */
 .sidebar-tree-area {
   flex: 1;
@@ -378,6 +380,8 @@ function toggleCollapse(id, type) {
   padding: 4px;
 }
 .toggle-btn:hover { color: #fff; }
+
+
 </style>
 
 <!--

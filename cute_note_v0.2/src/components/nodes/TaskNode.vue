@@ -11,7 +11,9 @@
         />
         <div v-if="selected" class="resize-hint">缩放模式</div>
 
-    <div class="node-inner">   
+    <div class="node-inner"
+    :class="{ 'node-enter-active': entering }"
+    @animationend="onAnimationEnd">   
         <div class="node-header node-drag-handle">
         <span class="node-title">任务节点</span>
         <div class="node-color-tag"></div>
@@ -53,17 +55,19 @@ import { ref } from 'vue';
 import { Handle, Position } from '@vue-flow/core'
 import { NodeResizer } from '@vue-flow/node-resizer'
 import '@vue-flow/node-resizer/dist/style.css'
+import { useNodeEnter } from '../../composables/useNodeEnter.js'
 
     //声明props：VueFlow传入data对象
     const props = defineProps({
-        data: {
-            type: Object,
-            required: true
-        },
-        selected: { 
-            type: Boolean, 
-            default: false 
-        }
+      id: { type: String, required: true },
+      data: {
+          type: Object,
+          required: true
+      },
+      selected: { 
+          type: Boolean, 
+          default: false 
+      }
     })
 
     const draft=ref(props.data.content)
@@ -77,6 +81,8 @@ import '@vue-flow/node-resizer/dist/style.css'
 
     const emit = defineEmits(['update-content','toggle-done','delete-node'])
 
+    const { entering, onAnimationEnd } = useNodeEnter(props.id)
+    
     function handleBlur(){ emit('update-content',draft.value)}
 /*
     onMounted(() => {
