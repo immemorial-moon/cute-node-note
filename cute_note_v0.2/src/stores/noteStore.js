@@ -6,6 +6,8 @@ import { resolveNodeKind } from '../data/nodeRegistry.js'
 import { useUiStateModule } from './modules/uiState.js'
 import { useEdgeOps } from './modules/edgeOps.js'
 import { useHistoryOps } from './modules/historyOps.js'
+import { useSnapOps } from './modules/snapOps.js'
+import { useFrameOps } from './modules/frameOps.js'
 
 export const useNoteStore = defineStore('note', () => { 
 
@@ -204,6 +206,7 @@ export const useNoteStore = defineStore('note', () => {
             target: connection.target,
             ...defaultEdgeFields()
             })
+        scheduleSave()
     }
     
     function updateNodeSize(id, size) {
@@ -263,6 +266,7 @@ export const useNoteStore = defineStore('note', () => {
 
         currentNodes.push(newNode)
         justAddedNodeIds.value.add(newNode.id)
+        scheduleSave()
         return newNode
     }
     function consumeJustAdded(id) {
@@ -277,11 +281,13 @@ export const useNoteStore = defineStore('note', () => {
     function deleteNode(id){
         nodes.value = nodes.value.filter(n => n.id !== id)
         edges.value = edges.value.filter(e => e.source !== id && e.target !== id)
+        scheduleSave()
     }
     //内容更新
     function updateNodeContent(id,content){
         const node = nodes.value.find(n => n.id === id)
         if (node) node.data.content = content
+        scheduleSave()
     }
     //任务完成状态更新
     function toggleDone(id) {
@@ -293,6 +299,7 @@ export const useNoteStore = defineStore('note', () => {
         const node = nodes.value.find(n => n.id === id)
         if (!node) return
         Object.assign(node.data, patch)
+        scheduleSave()
     }
 
     //辅助渲染函数，将扁平数据转换为嵌套结构
@@ -330,9 +337,9 @@ export const useNoteStore = defineStore('note', () => {
         if (parentId === null) {
             rootIds.value.push(newId)
         }
+        scheduleSave()
     }
     
-    watch([items, canvases], scheduleSave, { deep: true })
     //自动保存
     //  watch([items, canvases], () => {
     //     // JSON.parse(JSON.stringify(...)) 是前端剥离 Proxy 包装最简单粗暴的方法
@@ -345,12 +352,12 @@ export const useNoteStore = defineStore('note', () => {
     //         console.log('保存成功', cleanData)
     //     }, { deep: true, immediate: false })
 
-    watch([items, canvases], scheduleSave, { deep: true, immediate: false })
     //项重命名
     function updateItemTitle(id,newTitle){
         if(items.value[id]){
             items.value[id].title = newTitle
         }
+        scheduleSave()
     }
     //删除项/组函数
     function deleteTreeItem(id){
@@ -377,6 +384,7 @@ export const useNoteStore = defineStore('note', () => {
         deleteChildren(id)
         // 最后删除自己
         delete items.value[id]
+        scheduleSave()
     }
 
     // 全局确认弹窗状态
@@ -452,6 +460,7 @@ export const useNoteStore = defineStore('note', () => {
         node.data.rows = rows
         node.data.cols = cols
         node.data.cells = next
+        scheduleSave()
     }
 
     // 新增：单元格编辑
@@ -460,6 +469,7 @@ export const useNoteStore = defineStore('note', () => {
         if (!node || node.type !== NODE_TYPE_TABLE) return
         if (!node.data.cells?.[r]) return
         node.data.cells[r][c] = value
+        scheduleSave()
     }
 
     const jumpReturn = ref(null) // { sectionId, canvasId, nodeId? }
@@ -518,6 +528,19 @@ export const useNoteStore = defineStore('note', () => {
         patchEdge, deleteEdge,
         ensureAllEdgeDefaults, defaultEdgeFields
     } = edgeOps
+    const snapOps = useSnapOps()
+    const { snapEnabled, setSnapEnabled } = snapOps
+    const frameOps = useFrameOps({
+        canvases,
+        activeCanvasId,
+        selectedNodeId,
+        selectedEdgeId
+    })
+    const {
+        selectedFrameId, selectedFrame,
+        frameMode, toggleFrameMode, setFrameMode,
+        selectFrame, clearFrameSelection
+    } = frameOps
 
     ensureAllEdgeDefaults(canvases.value)
     // 1. items / canvases / nodes / edges 等基础 ref、computed 先定义
@@ -544,6 +567,8 @@ export const useNoteStore = defineStore('note', () => {
     }, 300)
     }
     watch([items, canvases], scheduleSave, { deep: true })
+
+    function triggerSave() { scheduleSave() }
     //暴露以提供访问
     return { 
         items,rootIds,canvases,treeData,
@@ -561,7 +586,7 @@ export const useNoteStore = defineStore('note', () => {
         registerCenterProvider,unregisterCenterProvider,addNodeAtViewportCenter,
         importState,
         patchNodeData,
-        findNodeById,updateTableCell,resizeTable,updateTableCell,
+        findNodeById,updateTableCell,resizeTable,
         jumpReturn,jumpTo,jumpBack,
         pickingTargetFor,startPickTargetNode,cancelPickTargetNode,pickTargetNode,
         pendingFocusNodeId,
@@ -573,5 +598,9 @@ export const useNoteStore = defineStore('note', () => {
         redo: history.redo,
         canUndo: history.canUndo,
         canRedo: history.canRedo,
+        snapEnabled,setSnapEnabled,triggerSave,
+        selectedFrameId, selectedFrame,
+        frameMode, toggleFrameMode, setFrameMode,
+        selectFrame, clearFrameSelection,
     }
 })

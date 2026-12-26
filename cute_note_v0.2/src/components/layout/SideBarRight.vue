@@ -209,7 +209,50 @@
             </div>
           </div>
         </template>
-
+          <!-- 区域框 -->
+          <template v-if="store.selectedFrame">
+            <div class="prop-form">
+              <div class="prop-item">
+                <label>选中对象</label><span>区域框</span>
+              </div>
+              <div class="prop-item">
+                <label>名称</label>
+                <input
+                  type="text"
+                  :value="store.selectedFrame.data.label"
+                  @input="store.patchNodeData(store.selectedFrame.id, { label: $event.target.value })"
+                />
+              </div>
+              <div class="prop-item">
+                <label>颜色</label>
+                <input
+                  type="color"
+                  :value="store.selectedFrame.data.color || '#ff4a0a'"
+                  @input="store.patchNodeData(store.selectedFrame.id, { color: $event.target.value })"
+                />
+              </div>
+              <div class="prop-item">
+                <label>透明度</label>
+                <input
+                  type="range" min="0.1" max="1" step="0.05"
+                  :value="store.selectedFrame.data.opacity ?? 0.5"
+                  @input="store.patchNodeData(store.selectedFrame.id, { opacity: +$event.target.value })"
+                />
+                <span class="range-value">{{ Number(store.selectedFrame.data.opacity ?? 0.5).toFixed(2) }}</span>
+              </div>
+              <div class="prop-item">
+                <label>标签颜色</label>
+                <input
+                  type="color"
+                  :value="store.selectedFrame.data.labelColor || '#f2f0e8'"
+                  @input="store.patchNodeData(store.selectedFrame.id, { labelColor: $event.target.value })"
+                />
+              </div>
+              <div class="prop-item">
+                <button class="delete-edge-btn" @click="store.deleteNode(store.selectedFrame.id)">删除区域框</button>
+              </div>
+            </div>
+          </template>
         <div v-else class="empty-state"><p>请在画布中选中一个节点</p></div>
       </div>
     </div>
@@ -458,5 +501,31 @@ function toggleEdgeAnimated(on) {
 .prop-item select option {
   background: #1e1e1e;
   color: #fff;
+}
+
+/* 透明度滑杆旁的数值 */
+.range-value {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #8a8a8a;
+  margin-top: 2px;
+}
+
+/* 透明度滑杆：跟深色面板统一，去掉原生亮色轨道 */
+.prop-item input[type="range"] {
+  width: 100%;
+  accent-color: #ff4a0a;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 删除区域框按钮：复用删除连线的暗红样式（如果没定义过补上） */
+.delete-edge-btn {
+  background: #3a1f1f !important;
+  border-color: #7a2f2f !important;
+  color: #ff9a9a !important;
+}
+.delete-edge-btn:hover {
+  background: #4d2626 !important;
 }
 </style>

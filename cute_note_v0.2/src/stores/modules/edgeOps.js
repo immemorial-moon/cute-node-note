@@ -30,11 +30,13 @@ export function useEdgeOps({ edges, selectedNodeId }) {
     const { style, ...rest } = patch
     Object.assign(edge, rest)
     if (style) edge.style = { ...(edge.style || {}), ...style }
+    scheduleSave()
   }
 
   function deleteEdge(id) {
     edges.value = edges.value.filter(e => e.id !== id)
     if (selectedEdgeId.value === id) selectedEdgeId.value = null
+    scheduleSave()
   }
 
   /** 给单条边补默认字段，读档兜底用 */

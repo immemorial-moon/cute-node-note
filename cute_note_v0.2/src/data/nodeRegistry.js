@@ -1,5 +1,6 @@
 import { NODE_TYPE_TEXT, NODE_TYPE_TASK,NODE_TYPE_TABLE,NODE_TYPE_IMAGE,
     NODE_TYPE_LINK,NODE_TYPE_THREE,NODE_TYPE_COUNTER, NODE_TYPE_REWARD,
+    NODE_TYPE_FRAME,
 
  } from './nodeType.js'
 
@@ -58,6 +59,16 @@ export const NODE_REGISTRY = {
         type: NODE_TYPE_REWARD,
         defaults: () => ({ rewardKind: 'three', every: 5, lastAwardedAt: 0 }),
         size: { width: 220, height: 160 }
+    },
+    frame: {
+        type: NODE_TYPE_FRAME,
+        defaults: () => ({
+            label: '区域',
+            color: '#ff4a0a',
+            opacity: 0.5,
+            labelColor: '#f2f0e8'
+        }),
+        size: { width: 320, height: 220 }
     },
   // 以后：
   // reward: { type: 'rewardNode', defaults: () => ({ points: 0, claimed: false }) },

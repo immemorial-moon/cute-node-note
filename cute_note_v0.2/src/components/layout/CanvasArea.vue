@@ -1,6 +1,13 @@
 <!--界面样式设定-->
 <template>
-    <main class="canvas-area" :class="{ 'picking-target': store.pickingTargetFor }" ref="canvasRef">
+    <main 
+    class="canvas-area" 
+    :class="{ 'picking-target': store.pickingTargetFor }" 
+    ref="canvasRef"
+    @mousedown="onCanvasMouseDown"
+    @mousemove="onCanvasMouseMove"
+    @mouseup="onCanvasMouseUp"
+    >
       <div v-if="store.jumpReturn" class="jump-float-bar">
         <button class="jump-back-btn" @click="store.jumpBack()">↩ 返回上一跳</button>
       </div>
@@ -11,9 +18,12 @@
         :min-zoom="0.2"
         :max-zoom="4"
         :zoom-on-double-click="false"
+        :pan-on-drag="!store.frameMode"
         @connect="onConnect"
         @nodes-change="onNodesChange"
         @node-click="onNodeClick"
+        @node-drag="onNodeDrag"
+        @node-drag-stop="onNodeDragStop"
         @pane-click="onPaneClick"
         @edge-click="onEdgeClick"
       >
@@ -96,7 +106,40 @@
             @delete-node="() => store.deleteNode(nodeprops.id)"
           />
         </template>
+        <template #node-frameNode="nodeprops">
+          <FrameNode
+            :id="nodeprops.id"
+            :data="nodeprops.data"
+            :selected="nodeprops.selected"
+          />
+        </template>
       </VueFlow>
+      <!-- 对齐辅助线层：在 VueFlow 之后，屏幕空间叠加 -->
+        <svg v-if="snapLines.length" class="snap-overlay">
+          <line
+            v-for="(l, i) in snapLines"
+            :key="i"
+            :x1="l.orientation === 'v' ? flowToScreen(l.pos, 'v') : 0"
+            :y1="l.orientation === 'h' ? flowToScreen(l.pos, 'h') : 0"
+            :x2="l.orientation === 'v' ? flowToScreen(l.pos, 'v') : 99999"
+            :y2="l.orientation === 'h' ? flowToScreen(l.pos, 'h') : 99999"
+            stroke="#ff4a0a"
+            stroke-width="1.5"
+            stroke-dasharray="6 4"
+          />
+        </svg>
+
+        <!-- 框选预览层 -->
+        <div
+          v-if="drawRectFlow"
+          class="frame-draw-preview"
+          :style="{
+            left: (viewport.x + drawRectFlow.x * viewport.zoom) + 'px',
+            top: (viewport.y + drawRectFlow.y * viewport.zoom) + 'px',
+            width: (drawRectFlow.width * viewport.zoom) + 'px',
+            height: (drawRectFlow.height * viewport.zoom) + 'px'
+          }"
+        ></div>
     </main>
 </template>
 
@@ -108,11 +151,13 @@ import { VueFlow,Handle,Position, useVueFlow } from '@vue-flow/core';
 const { addEdges,getEdges,getNodes,applyNodeChanges,addNodes } = useVueFlow()
 import { Background } from '@vue-flow/background'
 //导入其他文件
-import {NODE_TYPE_TEXT,NODE_TYPE_TASK,NODE_TYPE_TABLE} from '../../data/nodeType.js'
+import {NODE_TYPE_TEXT,NODE_TYPE_TASK,NODE_TYPE_TABLE,
+   NODE_TYPE_IMAGE, NODE_TYPE_FRAME
+} from '../../data/nodeType.js'
 import { loadState, saveState } from '../../data/storage.js'
 import { useNoteStore } from '../../stores/noteStore.js'
 import { storeToRefs } from 'pinia'
-
+import FrameNode from '../nodes/FrameNode.vue'
 
 const store = useNoteStore()
 const { nodes, edges } = storeToRefs(store)
@@ -250,38 +295,28 @@ function deleteNode(id) {
   console.log('删除后的边:', JSON.parse(JSON.stringify(edges.value)))
 }
 
-//监听器
-//节点修改监听
-/*监听数组
-watch(nodes, () => saveState({ nodes: nodes.value, edges:getEdges.value}),{ deep: true})
 
-watch(getEdges, () => saveState({ nodes:nodes.value, edges:getEdges.value}), {deep: true})
-*/
-/*
-watch(nodes, ()=> {
-  console.log('nodes 变化',getNodes.value)
-  saveState({ nodes: nodes.value,edges:edges.value})},
-  {deep:true}
-)
-watch(edges, ()=> {
-  console.log('edges 变化',getEdges.value)
-  saveState({ nodes: nodes.value,edges:edges.value})},
-  {deep:true}
-)
-  */
-
-
+let dimTimer = null
 function onNodesChange(changes) {
-  changes.forEach(change => {
-    if (change.type === 'dimensions' && change.dimensions) {
-      // 如果这个节点的大小改变了，我们把宽高存进它的 style 里
+  let dirty = false
+  for (const change of changes) {
+    if (change.type === 'position' && change.position && change.dragging === false) {
+      const node = nodes.value.find(n => n.id === change.id)
+      if (node) {
+        node.position = change.position
+        dirty = true
+      }
+    }
+    if (change.type === 'dimensions' && change.dimensions && !change.dragging) {
       const node = nodes.value.find(n => n.id === change.id)
       if (node) {
         node.width = change.dimensions.width
         node.height = change.dimensions.height
+        dirty = true
       }
     }
-  })
+  }
+  if (dirty) store.triggerSave()
 }
 
 function onNodeClick(event) {
@@ -289,15 +324,20 @@ function onNodeClick(event) {
     if (event.node.id !== store.pickingTargetFor) {
       store.pickTargetNode(event.node.id)
     }
-    return  // 拾取模式不切换选中
+    return
   }
-  console.log('用户点击了节点:', event.node.id)
+  if (event.node.type === 'frameNode') {
+    store.selectFrame(event.node.id)
+    return
+  }
   store.selectedNodeId = event.node.id
-  console.log('Pinia 当前的 selectedNodeId:', store.selectedNodeId)
+  store.clearEdgeSelection()
+  store.clearFrameSelection()
 }
-function onPaneClick(){
+function onPaneClick() {
   store.selectedNodeId = null
-  store.selectedEdgeId = null
+  store.clearEdgeSelection()
+  store.clearFrameSelection()
 }
 
 function getViewportCenterFlowPos() {
@@ -391,6 +431,136 @@ function onKeydown(e) {
 }
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+// ===== 对齐吸附 =====
+const snapLines = ref([])
+const SNAP_THRESHOLD = 5
+
+function getNodeSize(n) {
+  return {
+    w: n.width || n.dimensions?.width || 0,
+    h: n.height || n.dimensions?.height || 0
+  }
+}
+
+function computeSnapPreview(dragged) {
+  if (!store.snapEnabled) return null
+  const { w, h } = getNodeSize(dragged)
+  const x = dragged.position.x
+  const y = dragged.position.y
+  const myV = [x, x + w / 2, x + w]
+  const myH = [y, y + h / 2, y + h]
+
+  let dx = 0, dy = 0
+  let bestDx = Infinity, bestDy = Infinity
+  const lines = []
+
+  for (const n of store.nodes) {
+    if (n.id === dragged.id) continue
+    if (n.type === NODE_TYPE_FRAME) continue
+    const ns = getNodeSize(n)
+    const nx = n.position.x, ny = n.position.y
+    const theirV = [nx, nx + ns.w / 2, nx + ns.w]
+    const theirH = [ny, ny + ns.h / 2, ny + ns.h]
+
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const ddx = theirV[j] - myV[i]
+        if (Math.abs(ddx) <= SNAP_THRESHOLD && Math.abs(ddx) < Math.abs(bestDx)) {
+          bestDx = ddx; dx = ddx
+          lines.push({ orientation: 'v', pos: theirV[j] })
+        }
+        const ddy = theirH[j] - myH[i]
+        if (Math.abs(ddy) <= SNAP_THRESHOLD && Math.abs(ddy) < Math.abs(bestDy)) {
+          bestDy = ddy; dy = ddy
+          lines.push({ orientation: 'h', pos: theirH[j] })
+        }
+      }
+    }
+  }
+
+  const uniq = []
+  const seen = new Set()
+  for (const l of lines) {
+    const k = `${l.orientation}:${l.pos}`
+    if (!seen.has(k)) { seen.add(k); uniq.push(l) }
+  }
+  if (bestDx === Infinity && bestDy === Infinity) return null
+  return { x: x + dx, y: y + dy, lines: uniq }
+}
+
+
+
+function onNodeDrag(event) {
+  if (!store.snapEnabled) return
+  // 只计算辅助线，不改 position
+  const snapped = computeSnapPreview(event.node)
+  snapLines.value = snapped?.lines || []
+}
+
+function onNodeDragStop(event) {
+  const snapped = computeSnapPreview(event.node)
+  snapLines.value = []
+  if (store.snapEnabled && snapped) {
+    event.node.position.x = snapped.x
+    event.node.position.y = snapped.y
+  }
+  store.triggerSave()
+}
+
+// ===== 框选区域 =====
+const drawRectFlow = ref(null)
+let drawStart = null
+
+function onCanvasMouseDown(e) {
+  if (!store.frameMode || e.button !== 0) return
+  if (e.target.closest('.vue-flow__node') || e.target.closest('.vue-flow__edge')) return
+  e.stopPropagation()
+  e.preventDefault()
+  drawStart = screenToFlowCoordinate({ x: e.clientX, y: e.clientY })
+  drawRectFlow.value = { x: drawStart.x, y: drawStart.y, width: 0, height: 0 }
+}
+
+function onCanvasMouseMove(e) {
+  if (!drawStart) return
+  const cur = screenToFlowCoordinate({ x: e.clientX, y: e.clientY })
+  const x = Math.min(drawStart.x, cur.x)
+  const y = Math.min(drawStart.y, cur.y)
+  drawRectFlow.value = {
+    x, y,
+    width: Math.abs(cur.x - drawStart.x),
+    height: Math.abs(cur.y - drawStart.y)
+  }
+}
+
+function onCanvasMouseUp() {
+  if (!drawStart) return
+  const r = drawRectFlow.value
+  drawStart = null
+  drawRectFlow.value = null
+  if (!r || r.width < 20 || r.height < 20) return
+
+  const node = {
+    id: `frame_${crypto.randomUUID()}`,
+    type: 'frameNode',
+    position: { x: r.x, y: r.y },
+    width: r.width,
+    height: r.height,
+    zIndex: -1,
+    data: { label: '区域', color: '#ff4a0a', opacity: 0.5, labelColor: '#f2f0e8' }
+  }
+  store.nodes.push(node)
+  store.selectFrame(node.id)
+  store.setFrameMode(false)
+}
+function flowToScreen(pos, orientation) {
+  const z = viewport.value.zoom || 1
+  const vx = viewport.value.x
+  const vy = viewport.value.y
+  // flow 坐标 -> 屏幕坐标（相对 canvas-area）
+  const screenX = vx + pos * z
+  const screenY = vy + pos * z
+  return orientation === 'v' ? screenX : screenY
+}
 </script>
 
 <!--类样式-->
@@ -453,4 +623,21 @@ html,body{
 .jump-back-btn:hover { background: #2d7fb8; }
 
 .picking-target { cursor: crosshair; }
+.snap-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  transform-origin: 0 0;
+}
+.frame-draw-preview {
+  position: absolute;
+  background: rgba(255, 74, 10, 0.18);
+  border: 1px dashed #ff4a0a;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 6;
+}
 </style>

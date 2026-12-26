@@ -64,7 +64,19 @@
                 <button class="default-btn" @click="store.addNodeAtViewportCenter('image')">插入图片节点</button>
             </div>
              <div v-if="activeMenu === 'tool'">
-                
+                <div v-if="activeMenu === 'tool'">
+                  <label class="tool-check">
+                    <input type="checkbox"
+                      :checked="store.snapEnabled"
+                      @change="store.setSnapEnabled($event.target.checked)" />
+                    对齐吸附
+                  </label>
+                  <button class="default-btn"
+                    :class="{ active: store.frameMode }"
+                    @click="store.toggleFrameMode()">
+                    {{ store.frameMode ? '退出框选模式' : '框选新建区域' }}
+                  </button>
+                </div>
             </div>
             <div v-if="activeMenu === 'user'">
                 <button class="default-btn" @click="store.addNodeAtViewportCenter('counter')">新建计数器节点</button>
@@ -232,5 +244,15 @@ function importData(event) {
   border-color: #3a3a3a;
   cursor: not-allowed;
   opacity: 1;
+}
+
+.tool-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ccc;
+  font-size: 13px;
+  padding: 4px 12px;
+  cursor: pointer;
 }
 </style>
