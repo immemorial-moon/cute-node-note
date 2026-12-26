@@ -3,7 +3,18 @@
         <div class="line1">
             <CuteWolfIcon></CuteWolfIcon>
             Cute-Note
-        </div>
+            <button
+              class="icon-btn undo-btn"
+              :disabled="!store.canUndo"
+              @click="store.undo"
+              title="撤销 (Ctrl+Z)"
+            >↶</button>
+            <button
+              class="icon-btn redo-btn"
+              :disabled="!store.canRedo"
+              @click="store.redo"
+              title="重做 (Ctrl+Shift+Z)"
+            >↷</button>        </div>
         <div class="line2">
             <button class="default-btn" 
             @click="activeMenu = 'file'" 
@@ -188,5 +199,38 @@ function importData(event) {
   background: #555;
   color: #c6dff0;
   border-bottom: 2px solid #007acc;
+}
+.icon-btn.undo-btn,
+.icon-btn.redo-btn {
+  width: 30px;
+  height: 30px;
+  background: #0a0a0a;
+  color: #f2f0e8;
+  border: 1px solid #f2f0e8;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  line-height: 1;
+  transition: background-color 120ms ease, color 120ms ease, transform 120ms ease;
+}
+.icon-btn.undo-btn:hover:not(:disabled),
+.icon-btn.redo-btn:hover:not(:disabled) {
+  background: #9b9b9b;
+  color: #0a0a0a;
+  border-color: #0a0a0a;
+  transform: translateY(-1px);
+}
+.icon-btn.undo-btn:active:not(:disabled),
+.icon-btn.redo-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.icon-btn.undo-btn:disabled,
+.icon-btn.redo-btn:disabled {
+  background: #0a0a0a;
+  color: #3a3a3a;
+  border-color: #3a3a3a;
+  cursor: not-allowed;
+  opacity: 1;
 }
 </style>

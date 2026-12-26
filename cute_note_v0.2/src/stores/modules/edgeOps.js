@@ -40,7 +40,7 @@ export function useEdgeOps({ edges, selectedNodeId }) {
   /** 给单条边补默认字段，读档兜底用 */
   function ensureEdgeDefaults(edge) {
     if (!edge.type) edge.type = 'default'
-    if (!edge.style) edge.style = { stroke: '#888', strokeWidth: 2, strokeDasharray: '' }
+    if (!edge.style) edge.style = { stroke: '#888888', strokeWidth: 2, strokeDasharray: '' }
     if (typeof edge.animated !== 'boolean') edge.animated = false
     return edge
   }
@@ -58,7 +58,7 @@ export function useEdgeOps({ edges, selectedNodeId }) {
     return {
       type: 'default',
       animated: false,
-      style: { stroke: '#888', strokeWidth: 2, strokeDasharray: '' }
+      style: { stroke: '#888888', strokeWidth: 2, strokeDasharray: '' }
     }
   }
 

@@ -14,6 +14,7 @@
         @connect="onConnect"
         @nodes-change="onNodesChange"
         @node-click="onNodeClick"
+        @pane-click="onPaneClick"
         @edge-click="onEdgeClick"
       >
         <Background pattern-color="#4E4E4E" :gap="20" />
@@ -296,6 +297,7 @@ function onNodeClick(event) {
 }
 function onPaneClick(){
   store.selectedNodeId = null
+  store.selectedEdgeId = null
 }
 
 function getViewportCenterFlowPos() {
@@ -365,6 +367,30 @@ watch(
     })
   }
 )
+
+
+const KEYMAP = {
+  undo: { key: 'z', shift: false },
+  redo: { key: 'z', shift: true },
+  redoAlt: { key: 'y', shift: false }
+}
+
+function onKeydown(e) {
+  const tag = e.target?.tagName
+  if (tag === 'TEXTAREA' || tag === 'INPUT' || e.target?.isContentEditable) return
+  const ctrl = e.ctrlKey || e.metaKey
+  if (!ctrl) return
+  if (e.key.toLowerCase() === 'z') {
+    e.preventDefault()
+    if (e.shiftKey) store.redo()
+    else store.undo()
+  } else if (e.key.toLowerCase() === 'y') {
+    e.preventDefault()
+    store.redo()
+  }
+}
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <!--类样式-->

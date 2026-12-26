@@ -5,6 +5,7 @@ import { loadState, saveState } from '../data/storage.js'
 import { resolveNodeKind } from '../data/nodeRegistry.js'
 import { useUiStateModule } from './modules/uiState.js'
 import { useEdgeOps } from './modules/edgeOps.js'
+import { useHistoryOps } from './modules/historyOps.js'
 
 export const useNoteStore = defineStore('note', () => { 
 
@@ -67,6 +68,16 @@ export const useNoteStore = defineStore('note', () => {
         }
     })
 
+    // 给旧边补默认样式
+    if (canvases.value) {
+    Object.values(canvases.value).forEach(c => {
+        (c.edges || []).forEach(e => {
+        if (!e.type) e.type = 'default'
+        if (!e.style) e.style = { stroke: '#888', strokeWidth: 2, strokeDasharray: '' }
+        if (typeof e.animated !== 'boolean') e.animated = false
+        })
+    })
+    }
     //当前激活状态存放
     //存放状态
     const activeSectionId = ref('section_1')
@@ -320,17 +331,21 @@ export const useNoteStore = defineStore('note', () => {
             rootIds.value.push(newId)
         }
     }
+    
+    watch([items, canvases], scheduleSave, { deep: true })
     //自动保存
-     watch([items, canvases], () => {
-        // JSON.parse(JSON.stringify(...)) 是前端剥离 Proxy 包装最简单粗暴的方法
-        // 这样存进 localStorage 的就绝对是纯净的对象数据
-            const cleanData = JSON.parse(JSON.stringify({ 
-                items: items.value, 
-                canvases: canvases.value 
-            }))
-            saveState(cleanData)
-            console.log('保存成功', cleanData)
-        }, { deep: true, immediate: false })
+    //  watch([items, canvases], () => {
+    //     // JSON.parse(JSON.stringify(...)) 是前端剥离 Proxy 包装最简单粗暴的方法
+    //     // 这样存进 localStorage 的就绝对是纯净的对象数据
+    //         const cleanData = JSON.parse(JSON.stringify({ 
+    //             items: items.value, 
+    //             canvases: canvases.value 
+    //         }))
+    //         saveState(cleanData)
+    //         console.log('保存成功', cleanData)
+    //     }, { deep: true, immediate: false })
+
+    watch([items, canvases], scheduleSave, { deep: true, immediate: false })
     //项重命名
     function updateItemTitle(id,newTitle){
         if(items.value[id]){
@@ -505,7 +520,30 @@ export const useNoteStore = defineStore('note', () => {
     } = edgeOps
 
     ensureAllEdgeDefaults(canvases.value)
+    // 1. items / canvases / nodes / edges 等基础 ref、computed 先定义
+    // 2. edgeOps 定义（它依赖 edges、selectedNodeId）
+    // 3. history 定义，必须在任何使用 history 的代码之前
+    const history = useHistoryOps({
+    items,
+    canvases,
+    onRestore: () => { /* 清瞬态、重设 active */ }
+    })
 
+    // 4. 初始化基线
+    history.initBaseline()
+
+    // 5. 保存 watch（内部才调 history.pushSnapshotNow）
+    let saveTimer = null
+    function scheduleSave() {
+    if (saveTimer) clearTimeout(saveTimer)
+    saveTimer = setTimeout(() => {
+        saveTimer = null
+        history.pushSnapshotNow()
+        const cleanData = JSON.parse(JSON.stringify({ items: items.value, canvases: canvases.value }))
+        saveState(cleanData)
+    }, 300)
+    }
+    watch([items, canvases], scheduleSave, { deep: true })
     //暴露以提供访问
     return { 
         items,rootIds,canvases,treeData,
@@ -531,5 +569,9 @@ export const useNoteStore = defineStore('note', () => {
         selectedEdgeId, selectedEdge,
         selectEdge, clearEdgeSelection,
         patchEdge, deleteEdge,
+        undo: history.undo,
+        redo: history.redo,
+        canUndo: history.canUndo,
+        canRedo: history.canRedo,
     }
 })

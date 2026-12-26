@@ -12,6 +12,68 @@
       </div>
       
       <div class="sidebar-content">
+
+        <!--边选择分支-->
+        <template v-if="store.selectedEdge">
+          <div class="prop-form">
+            <div class="prop-item">
+              <label>选中对象</label><span>连线</span>
+            </div>
+            <div class="prop-item">
+              <label>线型</label>
+              <select
+                :value="store.selectedEdge.type || 'default'"
+                @change="store.patchEdge(store.selectedEdge.id, { type: $event.target.value })"
+              >
+                <option value="default">贝塞尔曲线</option>
+                <option value="straight">直线</option>
+                <option value="step">折线</option>
+                <option value="smoothstep">圆角折线</option>
+              </select>
+            </div>
+            <div class="prop-item">
+              <label>颜色</label>
+              <input
+                type="color"
+                :value="store.selectedEdge.style?.stroke || '#888888'"
+                @input="store.patchEdge(store.selectedEdge.id, { style: { stroke: $event.target.value } })"
+              />
+            </div>
+            <div class="prop-item">
+              <label>宽度</label>
+              <input
+                type="number" min="1" max="8" step="0.5"
+                :value="store.selectedEdge.style?.strokeWidth ?? 2"
+                @input="store.patchEdge(store.selectedEdge.id, { style: { strokeWidth: Number($event.target.value) || 2 } })"
+              />
+            </div>
+            <div class="prop-item">
+              <label>虚线模式</label>
+              <select
+                :value="store.selectedEdge.style?.strokeDasharray ?? ''"
+                :disabled="store.selectedEdge.animated"
+                @change="store.patchEdge(store.selectedEdge.id, { style: { strokeDasharray: $event.target.value } })"
+              >
+                <option value="">实线</option>
+                <option value="6 4">虚线</option>
+                <option value="2 4">点线</option>
+              </select>
+            </div>
+            <div class="prop-item">
+              <label>流动动画</label>
+              <input
+                type="checkbox"
+                :checked="!!store.selectedEdge.animated"
+                @change="toggleEdgeAnimated($event.target.checked)"
+              />
+            </div>
+            <div class="prop-item">
+              <button @click="store.deleteEdge(store.selectedEdge.id)">删除连线</button>
+            </div>
+          </div>
+        </template>
+
+        <!--节点选择分支-->
         <template v-if="store.selectedNode">
           <!-- 表格 -->
           <div v-if="store.selectedNode.type === 'tableNode'" class="prop-table">
@@ -195,6 +257,16 @@ function clearTargetNode() {
   store.patchNodeData(store.selectedNode.id, {
     target: t ? { ...t, nodeId: null } : null
   })
+}
+
+function toggleEdgeAnimated(on) {
+  const edge = store.selectedEdge
+  if (!edge) return
+  if (on) {
+    store.patchEdge(edge.id, { animated: true, style: { strokeDasharray: '' } })
+  } else {
+    store.patchEdge(edge.id, { animated: false })
+  }
 }
 </script>
 
